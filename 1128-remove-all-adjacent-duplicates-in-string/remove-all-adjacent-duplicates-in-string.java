@@ -1,25 +1,17 @@
 class Solution {
     public String removeDuplicates(String s) {
         int n=s.length();
-        Deque<Character>stack=new ArrayDeque<>();
+        StringBuilder sb=new StringBuilder();
         for(int i=0;i<n;i++){
-            if(stack.isEmpty()){
-                stack.push(s.charAt(i));
-                continue;
+            char c=s.charAt(i);
+            if(sb.length()>0 && sb.charAt(sb.length()-1)==c){
+                sb.deleteCharAt(sb.length()-1);
             }
-            if(stack.peek()==s.charAt(i)){
-                stack.pop();
-                continue;
+            else{
+                sb.append(c);
             }
-            stack.push(s.charAt(i));
         }
-        StringBuilder res=new StringBuilder();
-        while(!stack.isEmpty()){
-            res.append(stack.pop());
-            
-
-        }
-        return res.reverse().toString();
+        return sb.toString();
         
     }
 }
